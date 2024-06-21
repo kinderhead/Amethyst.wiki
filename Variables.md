@@ -12,6 +12,14 @@ They can come in a few varieties:
 
 They can be passed around, returned from functions, and more.
 
-## `RuntimePointer<T>`
+## `RuntimePointer<T>` and Pointers
 
-WIP
+Pointers are stored in the heap located at `cubelib:global heap`. The heap is an NBT compound where the keys are positive integers. `HeapPointer<T>`s are top level pointers which can only dynamically reference the top level heap storage. `RuntimePointer<T>`s are pointers which are allocated onto the heap just like other objects, but they also contain the key to any location in the heap. `RuntimePointer<T>`s allow for nesting pointers/object references. All `RuntimeObject`s are allocated directly into the heap, and objects that contain references to them store a `RuntimePointer<T>` instead.
+
+Example: imagine an object called `Node` which contains a property `Other` of type `Node`. Instead of nesting `Node` objects, a `RuntimePointer<Node>` is located there instead.
+```
+C#: node.Other.Other.Other.Other.Other...
+Minecraft: dereference(dereference(node.other).other)...
+```
+
+Runtime pointers are also created when an `MCList<T>` is indexed using a `ScoreRef`, and are automatically freed once the object goes out of scope. The object it's pointing to is not freed.
