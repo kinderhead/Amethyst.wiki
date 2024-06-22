@@ -6,15 +6,10 @@ public partial class MyProject(DP pack) : Project(pack)
 {
     public override string Namespace => "test";
 
-    protected override void Init()
-    {
-        // Initialize global variables here
-    }
-
     protected override void Main()
     {
         // Ran on reload
-        // Do not set class properties here because this function is not guaranteed to be ran before others
+        // Initialize things here
     }
 
     protected override void Tick()
