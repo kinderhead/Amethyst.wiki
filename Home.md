@@ -1,3 +1,3 @@
-Welcome to the Datapack.Net wiki!
+Cubelib is no longer being worked on. See the Cubelib branch for the last Cubelib implementation.
 
-* [[CubeLib Wiki|CubeLib-Wiki]]
+[Amethyst](www.amethyst.dev) replaces Cubelib.
